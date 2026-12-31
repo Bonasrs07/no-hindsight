@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.venv-workers/
+python_modules/
+pylock.toml
+.wrangler/
+node_modules/
+test-results/
+.env*
+.dev.vars*
