@@ -1,0 +1,8 @@
+// The page and the public address. Only /api goes on to the Python Worker (../wrangler.jsonc).
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "no-hindsight",
+  "compatibility_date": "2026-12-17",
+  "pages_build_output_dir": "./public",
+  "services": [{ "binding": "SIMULATOR", "service": "no-hindsight-api" }]
+}
