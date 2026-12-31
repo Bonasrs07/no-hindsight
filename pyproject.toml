@@ -1,0 +1,14 @@
+[project]
+name = "no-hindsight"
+version = "1.0.0"
+description = "Demo trading simulator that cannot look ahead"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+cloud = ["workers-py==1.17.11", "workers-runtime-sdk==1.9.7"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
