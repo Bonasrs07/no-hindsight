@@ -1,0 +1,385 @@
+/* The money page of an old newspaper: salmon paper, black ink, and a black sheet over the future. */
+@font-face {
+  font-family: Newsreader;
+  src: url(/fonts/newsreader.woff2) format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --paper: #ffe3cf;
+  --ink: #231815;
+  --soft: #6b4f43;
+  --line: #e3b99e;
+  --rule: #0b5cad;
+  --peek: #c0173f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.125rem/1.5 Newsreader, Georgia, serif;
+  accent-color: var(--ink);
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 3px solid var(--rule);
+  outline-offset: 2px;
+}
+
+main {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 1.25rem clamp(1.25rem, 4vw, 3rem) 3rem;
+}
+
+h1,
+h2,
+p,
+figure {
+  margin: 0;
+}
+
+/* Masthead */
+
+header {
+  text-align: center;
+}
+
+h1 {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0 0.75rem;
+  border-block: 3px double var(--ink);
+  font-size: clamp(3rem, 11vw, 6rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.lead {
+  max-width: 40rem;
+  margin: 1.25rem auto 0;
+  font-size: 1.375rem;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+/* Choices */
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.25rem;
+  align-items: end;
+  margin-top: 2.25rem;
+}
+
+label {
+  flex: 1 1 9rem;
+  font-weight: 600;
+}
+
+label:nth-of-type(2) {
+  flex: 3 1 17rem;
+}
+
+select {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+select,
+button {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+}
+
+button {
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--soft);
+}
+
+#problem {
+  margin-top: 1rem;
+  color: var(--peek);
+  font-weight: 600;
+}
+
+#problem:empty {
+  display: none;
+}
+
+/* Charts */
+
+#charts {
+  margin-top: 1.75rem;
+  transition: opacity 0.2s;
+}
+
+#charts.waiting {
+  opacity: 0.45;
+}
+
+figcaption {
+  font-weight: 600;
+}
+
+figcaption span {
+  margin-left: 0.5rem;
+  color: var(--soft);
+  font-weight: 400;
+}
+
+.chart {
+  margin-top: 0.35rem;
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+svg text {
+  fill: var(--soft);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  stroke: var(--line);
+}
+
+.line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.line.rule {
+  stroke: var(--rule);
+  stroke-width: 2.5;
+}
+
+.line.hold {
+  stroke: var(--soft);
+  stroke-dasharray: 5 4;
+}
+
+.line.hindsight {
+  stroke: var(--peek);
+  stroke-width: 2.5;
+}
+
+.owned {
+  fill: var(--rule);
+  opacity: 0.16;
+}
+
+.future {
+  fill: var(--ink);
+}
+
+svg .cover {
+  fill: var(--paper);
+  font-size: 19px;
+}
+
+svg .name {
+  fill: var(--ink);
+  font-weight: 600;
+}
+
+.end {
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+
+.end.rule {
+  fill: var(--rule);
+}
+
+.end.hold {
+  fill: var(--soft);
+}
+
+.end.hindsight {
+  fill: var(--peek);
+}
+
+.days {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  margin: 1rem 0 1.5rem;
+}
+
+#play {
+  min-width: 5.5rem;
+}
+
+input[type='range'] {
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+}
+
+output {
+  min-width: 8.5rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Tables */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+#so-far {
+  margin-top: 1.5rem;
+}
+
+caption {
+  padding-bottom: 0.35rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--line);
+  font-weight: 400;
+  text-align: right;
+  vertical-align: baseline;
+}
+
+th:first-child {
+  padding-right: 1rem;
+  text-align: left;
+}
+
+thead th {
+  border-color: var(--ink);
+  color: var(--soft);
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+th + th,
+td {
+  padding-left: 1rem;
+}
+
+.key {
+  display: inline-block;
+  width: 1.4rem;
+  height: 0;
+  margin-right: 0.6rem;
+  border-top: 3px solid var(--rule);
+  vertical-align: 0.28em;
+}
+
+.key.hold {
+  border-top: 2px dashed var(--soft);
+}
+
+.key.hindsight {
+  border-color: var(--peek);
+}
+
+.peek {
+  color: var(--peek);
+  font-weight: 600;
+}
+
+.peek th,
+.peek td {
+  border-top: 0;
+  padding-top: 0;
+  font-weight: inherit;
+}
+
+/* The story */
+
+.story {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 2rem 4rem;
+  margin-top: 3.5rem;
+  padding-top: 1.75rem;
+  border-top: 3px double var(--ink);
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.story p {
+  max-width: 34rem;
+  margin-top: 0.85rem;
+}
+
+footer {
+  max-width: 44rem;
+  margin-top: 3rem;
+  color: var(--soft);
+}
+
+a {
+  color: var(--ink);
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 40rem) {
+  .days {
+    grid-template-columns: auto 1fr;
+  }
+
+  .days input {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  svg .cover {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #charts {
+    transition: none;
+  }
+}

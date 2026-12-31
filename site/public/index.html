@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>No Hindsight, a demo trading simulator</title>
+    <meta name="description" content="Demo: a trading simulator that cannot look ahead. Invented prices, not investment advice." />
+    <meta name="theme-color" content="#ffe3cf" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p>Demo with invented prices. It is not investment advice, and it promises no profit.</p>
+        <h1>No Hindsight</h1>
+        <p class="lead">A trading simulator that hides the future from the strategy, and shows what one day of peeking is worth.</p>
+      </header>
+
+      <form id="choices">
+        <label>
+          Market
+          <select name="kind">
+            <option value="climbing">Climbing</option>
+            <option value="falling">Falling</option>
+            <option value="sideways" selected>Sideways</option>
+            <option value="stormy">Stormy</option>
+          </select>
+        </label>
+        <label>
+          Strategy
+          <select name="rule">
+            <option value="follow">Own it the day after a rise</option>
+            <option value="trend">Own it while the 20 day average is above the 60 day one</option>
+            <option value="highs">Own it while the last 40 day high is newer than the low</option>
+          </select>
+        </label>
+        <label>
+          Cost of each trade
+          <select name="cost">
+            <option value="0">None</option>
+            <option value="0.1" selected>0.1%</option>
+            <option value="0.5">0.5%</option>
+          </select>
+        </label>
+        <input type="hidden" name="number" value="10" />
+        <button id="another">Invent other prices</button>
+      </form>
+      <p id="problem" role="alert"></p>
+
+      <section id="charts">
+        <figure>
+          <figcaption>Price <span>tinted while the strategy owns it</span></figcaption>
+          <div class="chart" id="price"></div>
+        </figure>
+        <div class="days">
+          <button id="play" type="button">Play</button>
+          <input id="today" type="range" min="2" max="500" value="330" aria-label="Day" />
+          <output id="day" for="today"></output>
+        </div>
+        <figure>
+          <figcaption>What $1,000 became <span>each line up is double the one below</span></figcaption>
+          <div class="chart" id="worth"></div>
+        </figure>
+      </section>
+
+      <table id="so-far">
+        <caption></caption>
+        <thead>
+          <tr>
+            <th scope="col">Way to trade</th>
+            <th scope="col">$1,000 is now</th>
+            <th scope="col">Trades so far</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <section class="story">
+        <div>
+          <h2>One day makes the difference</h2>
+          <p>
+            “With hindsight” is the same strategy with one mistake: it knows today’s closing price while it still trades at
+            today’s opening price. In a table of old prices that is an easy slip to make, and the result looks brilliant.
+          </p>
+          <p>
+            Some strategies barely change, and that is worse, because nobody notices. So the project has a test for it:
+            change the prices after a certain day and run again. If any decision from before that day is different, the
+            strategy has seen the future.
+          </p>
+        </div>
+        <table>
+          <caption>200 invented markets, 0.1% for each trade</caption>
+          <thead>
+            <tr>
+              <th scope="col">Way to trade</th>
+              <th scope="col">$1,000 became, on average</th>
+              <th scope="col">Beat just holding</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- compare.py makes these numbers, and a test compares them. -->
+            <tr><th scope="row">Just holding</th><td>$1,085</td><td></td></tr>
+            <tr><th scope="row">The day after a rise</th><td>$816</td><td>18%</td></tr>
+            <tr class="peek"><th scope="row">The same, with hindsight</th><td>$25,245</td><td>100%</td></tr>
+            <tr><th scope="row">20 and 60 day averages</th><td>$1,041</td><td>44%</td></tr>
+            <tr class="peek"><th scope="row">The same, with hindsight</th><td>$1,074</td><td>48%</td></tr>
+            <tr><th scope="row">Newest 40 day high</th><td>$1,051</td><td>48%</td></tr>
+            <tr class="peek"><th scope="row">The same, with hindsight</th><td>$1,164</td><td>62%</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <footer>
+        These prices have no memory: yesterday says nothing about tomorrow. So no strategy can be truly good here, only
+        lucky. Built with AI coding agents. <a href="https://github.com/Bonasrs07/no-hindsight">Read the code on GitHub</a>
+      </footer>
+    </main>
+  </body>
+</html>
